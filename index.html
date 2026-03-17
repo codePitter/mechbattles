@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NERV Tactical — CTB System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="mscreen">
+  <canvas id="mbg" style="position:absolute;inset:0;pointer-events:none;z-index:0"></canvas>
+  <div class="ms-logo">NERV</div>
+  <div class="ms-sub">Tactical Operations System — CTB Protocol</div>
+  <div class="ms-div"></div>
+  <div class="mc-grid">
+    <div class="mc" onclick="startMission(0)">
+      <div class="mc-num">MISSION 01</div><div class="mc-name">FIRST ANGEL</div>
+      <div class="mc-angel">SACHIEL — 4th Angel</div>
+      <div class="mc-desc">Detén a Sachiel antes de que alcance el Geofront.</div>
+      <div class="mc-diff"><div class="dd"></div><div class="de"></div><div class="de"></div><div class="de"></div></div>
+    </div>
+    <div class="mc" onclick="startMission(1)">
+      <div class="mc-num">MISSION 02</div><div class="mc-name">OP. YASHIMA</div>
+      <div class="mc-angel">RAMIEL — 6th Angel</div>
+      <div class="mc-desc">Rayo positronico de alcance 8. Carga entre turnos.</div>
+      <div class="mc-diff"><div class="dd"></div><div class="dd"></div><div class="de"></div><div class="de"></div></div>
+    </div>
+    <div class="mc" onclick="startMission(2)">
+      <div class="mc-num">MISSION 03</div><div class="mc-name">STRIKE SINC.</div>
+      <div class="mc-angel">ISRAFEL — 8th Angel</div>
+      <div class="mc-desc">Destruye AMBAS mitades antes de su próximo turno.</div>
+      <div class="mc-diff"><div class="dd"></div><div class="dd"></div><div class="dd"></div><div class="de"></div></div>
+    </div>
+    <div class="mc" onclick="startMission(3)">
+      <div class="mc-num">MISSION 04</div><div class="mc-name">UMBRAL FINAL</div>
+      <div class="mc-angel">ZERUEL — 14th Angel</div>
+      <div class="mc-desc">Regenera HP al inicio de su turno. Despliegue total.</div>
+      <div class="mc-diff"><div class="dd"></div><div class="dd"></div><div class="dd"></div><div class="dd"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="gui">
+  <div class="tbar">
+    <div class="t-logo">NERV</div>
+    <div class="t-div"></div>
+    <div><div class="t-lbl">MISION</div><div class="t-val" id="tbm">—</div></div>
+    <div class="t-div"></div>
+    <div><div class="t-lbl">ACCION</div><div class="t-val" id="tbt">1</div></div>
+    <div class="t-div"></div>
+    <div><div class="t-lbl">ACTIVO</div><div class="t-val" id="tbactive" style="color:#ffdd00">—</div></div>
+    <div class="t-phase t-nerv" id="tbf">NERV</div>
+  </div>
+  <div class="mrow">
+    <div class="lpanel">
+      <div class="ph">UNIDAD ACTIVA</div>
+      <div class="ui-info" id="uinfo"><div style="color:#223;font-size:8px;margin-top:12px;text-align:center">Esperando turno...</div></div>
+      <div class="legend" style="padding:5px 8px;border-top:1px solid #141420;background:#04040a;flex-shrink:0">
+        <div style="display:flex;align-items:center;gap:4px;margin-bottom:2px;font-size:7px;color:#334"><div style="width:7px;height:7px;border-radius:50%;background:#00cc6644;border:1px solid #00cc66"></div>Movimiento</div>
+        <div style="display:flex;align-items:center;gap:4px;margin-bottom:2px;font-size:7px;color:#334"><div style="width:7px;height:7px;border-radius:50%;background:#ff606644;border:1px solid #ff6066"></div>Ataque</div>
+        <div style="display:flex;align-items:center;gap:4px;font-size:7px;color:#334"><div style="width:7px;height:7px;border-radius:50%;background:#ffaa0044;border:1px solid #ffaa00"></div>Activo</div>
+      </div>
+    </div>
+    <div class="ca-area" id="caarea">
+      <canvas id="bgcanvas"></canvas>
+      <canvas id="board"></canvas>
+      <div id="golay">
+        <div class="gotitle" id="gotitle">VICTORIA</div>
+        <div class="gomsg" id="gomsg"></div>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button class="gobtn" onclick="returnMS()">VOLVER AL MENU</button>
+          <button class="gobtn" id="gobnxt" style="display:none" onclick="nextMis()">SIGUIENTE MISION</button>
+        </div>
+      </div>
+    </div>
+    <div class="rpanel">
+      <div class="ph">AMENAZA ACTIVA</div>
+      <div id="ainfo"></div>
+      <div class="ph" style="margin-top:3px">ROSTER NERV</div>
+      <div class="roster" id="roster"></div>
+      <div class="objp"><div class="objl">OBJETIVO</div><div class="objt" id="objt">—</div></div>
+    </div>
+  </div>
+  <div class="magi">
+    <div class="mh">MAGI SYSTEM — CASPER / MELCHIOR / BALTHASAR</div>
+    <div id="logc"></div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
